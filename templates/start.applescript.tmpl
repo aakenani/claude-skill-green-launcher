@@ -1,0 +1,8 @@
+on run
+	set projectPath to "{{PROJECT_PATH}}"
+	set cmd to "cd " & quoted form of projectPath & " && if [ ! -d node_modules ]; then {{INSTALL_CMD}}; fi && {{LAUNCH_LINE}}"
+	tell application "Terminal"
+		activate
+		do script cmd
+	end tell
+end run
